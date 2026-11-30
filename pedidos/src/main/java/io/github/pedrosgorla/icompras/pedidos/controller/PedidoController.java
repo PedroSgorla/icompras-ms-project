@@ -5,6 +5,7 @@ import io.github.pedrosgorla.icompras.pedidos.controller.mappers.PedidoMapper;
 import io.github.pedrosgorla.icompras.pedidos.service.PedidoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,6 +18,7 @@ public class PedidoController {
     private final PedidoService service;
     private final PedidoMapper pedidoMapper;
 
+    @PostMapping
     public ResponseEntity<Object> criar(@RequestBody NovoPedidoDTO novoPedidoDTO){
         var pedido = pedidoMapper.map(novoPedidoDTO);
         var novoPedido = service.criarPedido(pedido);

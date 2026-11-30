@@ -23,7 +23,7 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long codigo;
 
-    @Column(name = "codigo-pedido", nullable = false)
+    @Column(name = "codigo_cliente", nullable = false)
     private Long codigoCliente;
 
     @Column(name = "data_pedido", nullable = false)
@@ -48,6 +48,6 @@ public class Pedido {
     @Transient
     private DadosPagamento dadosPagamento;
 
-    @OneToMany(mappedBy = "codigoPedido")
+    @OneToMany(mappedBy = "pedido")
     private List<ItemPedido> itens;
 }

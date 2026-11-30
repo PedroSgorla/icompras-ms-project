@@ -19,7 +19,7 @@ public interface PedidoMapper {
     ItemPedidoMapper ITEM_PEDIDO_MAPPER = Mappers.getMapper(ItemPedidoMapper.class);
 
     @Mapping(source = "itens", target = "itens", qualifiedByName = "mapItens")
-    @Mapping(source = "dadosPagamentosDTO", target = "dadosPagamento")
+    @Mapping(source = "dadosPagamento", target = "dadosPagamento")
     Pedido map(NovoPedidoDTO novoPedidoDTO);
 
     @Named("mapItens")
@@ -36,6 +36,7 @@ public interface PedidoMapper {
 
         pedido.setTotal(total);
 
+        pedido.getItens().forEach(item -> item.setPedido(pedido));
     }
 
     private static @NonNull BigDecimal calcularTotal(Pedido pedido) {

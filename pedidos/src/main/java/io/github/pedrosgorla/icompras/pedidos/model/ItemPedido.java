@@ -18,10 +18,11 @@ public class ItemPedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long codigo;
 
-    @Column(name = "codigo_pedido")
-    private Long codigoPedido;
+    @JoinColumn(name = "codigo_pedido", nullable = false)
+    @ManyToOne
+    private Pedido pedido;
 
-    @Column(name = "codigo_produto")
+    @Column(name = "codigo_produto", nullable = false)
     private Long codigoProduto;
 
     @Column(name = "quantidade")
