@@ -1,5 +1,6 @@
 package io.github.pedrosgorla.icompras.pedidos.model;
 
+import io.github.pedrosgorla.icompras.pedidos.controller.dto.DadosPagamentoDTO;
 import io.github.pedrosgorla.icompras.pedidos.enums.StatusPedido;
 import jakarta.persistence.*;
 import lombok.CustomLog;
@@ -9,6 +10,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name="pedidos")
@@ -43,4 +45,9 @@ public class Pedido {
     @Column(name = "url_nf")
     private String urlNotaFiscal;
 
+    @Transient
+    private DadosPagamento dadosPagamento;
+
+    @OneToMany(mappedBy = "codigoPedido")
+    private List<ItemPedido> itens;
 }

@@ -7,7 +7,7 @@ spring:
     password: postgres
     driver-class-name: org.postgresql.Driver
   jpa:
-    database-plataform: org.hibernate.dialect.PostgreSQLDialect
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: none
     show-sql: true

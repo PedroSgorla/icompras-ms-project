@@ -16,5 +16,7 @@ public class PedidoService {
     private final ItemPedidoRepository itemPedidoRepository;
     private final PedidoValidator pedidoValidator;
 
-    public Pedido criarPedido(Pedido pedidoCriado){}
+    public Pedido criarPedido(Pedido pedidoCriado){
+        return null;
+    }
 }
