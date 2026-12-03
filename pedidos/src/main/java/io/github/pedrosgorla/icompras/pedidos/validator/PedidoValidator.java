@@ -5,6 +5,7 @@ import io.github.pedrosgorla.icompras.pedidos.client.ClientesClient;
 import io.github.pedrosgorla.icompras.pedidos.client.ProdutosClient;
 import io.github.pedrosgorla.icompras.pedidos.client.representation.ClienteRepresentation;
 import io.github.pedrosgorla.icompras.pedidos.client.representation.ProdutoRepresentation;
+import io.github.pedrosgorla.icompras.pedidos.exception.ValidationException;
 import io.github.pedrosgorla.icompras.pedidos.model.ItemPedido;
 import io.github.pedrosgorla.icompras.pedidos.model.Pedido;
 import lombok.RequiredArgsConstructor;
@@ -29,13 +30,13 @@ public class PedidoValidator {
     }
 
     private void validarCliente(Long codigoCliente){
-
         try {
             ResponseEntity<ClienteRepresentation> clienteRepresentationResponseEntity = clientesClient.obterDados(codigoCliente);
             ClienteRepresentation cliente = clienteRepresentationResponseEntity.getBody();
             log.info("Cliente de codigo {} encontrado: {}", cliente.codigo(), cliente.nome());
         }catch (FeignException.NotFound e){
-            log.info("error");
+            var message = String.format("Cliente de codigo %d não encontrado", codigoCliente);
+            throw new ValidationException("codigoCliente", message);
         }
     }
 
@@ -45,7 +46,8 @@ public class PedidoValidator {
             ProdutoRepresentation produto = produtoRepresentationResponseEntity.getBody();
             log.info("Produto de codigo {} encontrado: {}", produto.codigo(), produto.nome());
         } catch (FeignException.NotFound e){
-            log.info("error");
+            var message = String.format("Produto de codigo %d não encontrado", itemPedido.getCodigoProduto());
+            throw new ValidationException("codigoProduto", message);
         }
     }
 }

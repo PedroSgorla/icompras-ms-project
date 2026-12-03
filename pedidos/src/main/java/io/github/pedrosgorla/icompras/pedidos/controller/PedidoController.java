@@ -2,6 +2,8 @@ package io.github.pedrosgorla.icompras.pedidos.controller;
 
 import io.github.pedrosgorla.icompras.pedidos.controller.dto.NovoPedidoDTO;
 import io.github.pedrosgorla.icompras.pedidos.controller.mappers.PedidoMapper;
+import io.github.pedrosgorla.icompras.pedidos.exception.ValidationException;
+import io.github.pedrosgorla.icompras.pedidos.model.ErroResposta;
 import io.github.pedrosgorla.icompras.pedidos.service.PedidoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +22,13 @@ public class PedidoController {
 
     @PostMapping
     public ResponseEntity<Object> criar(@RequestBody NovoPedidoDTO novoPedidoDTO){
-        var pedido = pedidoMapper.map(novoPedidoDTO);
-        var novoPedido = service.criarPedido(pedido);
-        return ResponseEntity.ok(novoPedido.getCodigo());
+        try{
+            var pedido = pedidoMapper.map(novoPedidoDTO);
+            var novoPedido = service.criarPedido(pedido);
+            return ResponseEntity.ok(novoPedido.getCodigo());
+        } catch(ValidationException e){
+            var erro = new ErroResposta("Erro de validação", e.getField(), e.getMessage());
+            return ResponseEntity.badRequest().body(erro);
+        }
     }
 }
