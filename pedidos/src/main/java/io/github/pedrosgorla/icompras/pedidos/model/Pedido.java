@@ -35,6 +35,9 @@ public class Pedido {
     @Column(name = "chave_pagamento")
     private String chavePagamento;
 
+    @Column(name = "observacoes")
+    private String observacoes;
+
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private StatusPedido status;
