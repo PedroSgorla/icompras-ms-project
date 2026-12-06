@@ -3,6 +3,7 @@ package io.github.pedrosgorla.icompras.pedidos.controller;
 import io.github.pedrosgorla.icompras.pedidos.controller.dto.NovoPagamentoDTO;
 import io.github.pedrosgorla.icompras.pedidos.controller.dto.NovoPedidoDTO;
 import io.github.pedrosgorla.icompras.pedidos.controller.mappers.PedidoMapper;
+import io.github.pedrosgorla.icompras.pedidos.exception.ItemNaoEncontradoException;
 import io.github.pedrosgorla.icompras.pedidos.exception.ValidationException;
 import io.github.pedrosgorla.icompras.pedidos.model.ErroResposta;
 import io.github.pedrosgorla.icompras.pedidos.service.PedidoService;
@@ -35,7 +36,13 @@ public class PedidoController {
 
     @PostMapping("pagamentos")
     public ResponseEntity<Object> adicionarNovoPagamento(@RequestBody NovoPagamentoDTO novoPagamentoDTO){
-        service.adicionarNovoPagamento(novoPagamentoDTO.codigoPedido(), novoPagamentoDTO.dados(), novoPagamentoDTO.tipoPagamento());
-        return ResponseEntity.noContent().build();
+        try{
+            service.adicionarNovoPagamento(novoPagamentoDTO.codigoPedido(), novoPagamentoDTO.dados(), novoPagamentoDTO.tipoPagamento());
+            return ResponseEntity.noContent().build();
+        } catch (ItemNaoEncontradoException e) {
+            var error = new ErroResposta("Item não encontrado", "codigoPedido", e.getMessage());
+            return ResponseEntity.badRequest().body(error);
+        }
+
     }
 }

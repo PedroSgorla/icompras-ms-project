@@ -3,6 +3,7 @@ package io.github.pedrosgorla.icompras.pedidos.service;
 import io.github.pedrosgorla.icompras.pedidos.client.ServiceBancarioClient;
 import io.github.pedrosgorla.icompras.pedidos.enums.StatusPedido;
 import io.github.pedrosgorla.icompras.pedidos.enums.TipoPagamento;
+import io.github.pedrosgorla.icompras.pedidos.exception.ItemNaoEncontradoException;
 import io.github.pedrosgorla.icompras.pedidos.model.DadosPagamento;
 import io.github.pedrosgorla.icompras.pedidos.model.ItemPedido;
 import io.github.pedrosgorla.icompras.pedidos.model.Pedido;
@@ -73,7 +74,7 @@ public class PedidoService {
         var pedidoEncontrado = repository.findById(codigo);
 
         if(pedidoEncontrado.isEmpty()){
-            return;
+            throw new ItemNaoEncontradoException("Pedido não encontrado para o código");
         }
 
         var pedido = pedidoEncontrado.get();
