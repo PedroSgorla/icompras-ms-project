@@ -2,6 +2,8 @@ package io.github.pedrosgorla.icompras.pedidos.service;
 
 import io.github.pedrosgorla.icompras.pedidos.client.ServiceBancarioClient;
 import io.github.pedrosgorla.icompras.pedidos.enums.StatusPedido;
+import io.github.pedrosgorla.icompras.pedidos.enums.TipoPagamento;
+import io.github.pedrosgorla.icompras.pedidos.model.DadosPagamento;
 import io.github.pedrosgorla.icompras.pedidos.model.ItemPedido;
 import io.github.pedrosgorla.icompras.pedidos.model.Pedido;
 import io.github.pedrosgorla.icompras.pedidos.repository.ItemPedidoRepository;
@@ -62,6 +64,30 @@ public class PedidoService {
             pedido.setStatus(StatusPedido.ERRO_PAGAMENTO);
             pedido.setObservacoes(observacoes);
         }
+
+        repository.save(pedido);
+    }
+
+    @Transactional
+    public void adicionarNovoPagamento(Long codigo, String dadosCartao, TipoPagamento tipoPagamento){
+        var pedidoEncontrado = repository.findById(codigo);
+
+        if(pedidoEncontrado.isEmpty()){
+            return;
+        }
+
+        var pedido = pedidoEncontrado.get();
+
+        DadosPagamento dadosPagamento = new DadosPagamento();
+        dadosPagamento.setTipoPagamento(tipoPagamento);
+        dadosPagamento.setDados(dadosCartao);
+
+        pedido.setDadosPagamento(dadosPagamento);
+        pedido.setStatus(StatusPedido.REALIZADO);
+        pedido.setObservacoes("Aguardando callback do webhook do banco");
+
+        String novaChavePagamento = serviceBancarioClient.solicitarPagamento(pedido);
+        pedido.setChavePagamento(novaChavePagamento);
 
         repository.save(pedido);
     }
