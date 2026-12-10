@@ -1,5 +1,6 @@
 package io.github.pedrosgorla.icompras.pedidos.model;
 
+import io.github.pedrosgorla.icompras.pedidos.client.representation.ClienteRepresentation;
 import io.github.pedrosgorla.icompras.pedidos.controller.dto.DadosPagamentoDTO;
 import io.github.pedrosgorla.icompras.pedidos.enums.StatusPedido;
 import jakarta.persistence.*;
@@ -50,6 +51,9 @@ public class Pedido {
 
     @Transient
     private DadosPagamento dadosPagamento;
+
+    @Transient
+    private ClienteRepresentation clienteRepresentation;
 
     @OneToMany(mappedBy = "pedido")
     private List<ItemPedido> itens;
