@@ -6,7 +6,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
-public interface PedidoMapper {
+public interface PedidoMapperRepresentation {
 
     @Mapping(source = "codigo",  target = "codigo")
     @Mapping(source = "codigoCliente",  target = "codigoCliente")

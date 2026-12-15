@@ -6,13 +6,12 @@ import io.github.pedrosgorla.icompras.pedidos.controller.mappers.PedidoMapper;
 import io.github.pedrosgorla.icompras.pedidos.exception.ItemNaoEncontradoException;
 import io.github.pedrosgorla.icompras.pedidos.exception.ValidationException;
 import io.github.pedrosgorla.icompras.pedidos.model.ErroResposta;
+import io.github.pedrosgorla.icompras.pedidos.publisher.PedidoMapperRepresentation;
+import io.github.pedrosgorla.icompras.pedidos.publisher.representation.PedidoRepresentation;
 import io.github.pedrosgorla.icompras.pedidos.service.PedidoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("pedidos")
@@ -21,6 +20,7 @@ public class PedidoController {
 
     private final PedidoService service;
     private final PedidoMapper pedidoMapper;
+    private final PedidoMapperRepresentation pedidoMapperRepresentation;
 
     @PostMapping
     public ResponseEntity<Object> criar(@RequestBody NovoPedidoDTO novoPedidoDTO){
@@ -43,6 +43,15 @@ public class PedidoController {
             var error = new ErroResposta("Item não encontrado", "codigoPedido", e.getMessage());
             return ResponseEntity.badRequest().body(error);
         }
+    }
+
+    @GetMapping("{codigo}")
+    public ResponseEntity<PedidoRepresentation> obterDetalhesPedido(@PathVariable("codigo") Long codigo){
+        return service
+                .carregarDadosCompletosPedido(codigo)
+                .map(pedidoMapperRepresentation::map)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
 
     }
 }
