@@ -11,6 +11,7 @@ import io.github.pedrosgorla.icompras.pedidos.exception.ItemNaoEncontradoExcepti
 import io.github.pedrosgorla.icompras.pedidos.model.DadosPagamento;
 import io.github.pedrosgorla.icompras.pedidos.model.ItemPedido;
 import io.github.pedrosgorla.icompras.pedidos.model.Pedido;
+import io.github.pedrosgorla.icompras.pedidos.publisher.PagamentoPublisher;
 import io.github.pedrosgorla.icompras.pedidos.repository.ItemPedidoRepository;
 import io.github.pedrosgorla.icompras.pedidos.repository.PedidoRepository;
 import io.github.pedrosgorla.icompras.pedidos.validator.PedidoValidator;
@@ -34,6 +35,7 @@ public class PedidoService {
     private final ServiceBancarioClient serviceBancarioClient;
     private final ClientesClient apiClientes;
     private final ProdutosClient apiProdutos;
+    private final PagamentoPublisher pagamentoPublisher;
 
     @Transactional
     public Pedido criarPedido(Pedido pedidoCriado){
@@ -68,13 +70,20 @@ public class PedidoService {
         Pedido pedido = pedidoEncontrado.get();
 
         if(sucesso){
-            pedido.setStatus(StatusPedido.PAGO);
+            completarEPublicarPedidoPago(pedido);
         } else {
             pedido.setStatus(StatusPedido.ERRO_PAGAMENTO);
             pedido.setObservacoes(observacoes);
         }
 
         repository.save(pedido);
+    }
+
+    private void completarEPublicarPedidoPago(Pedido pedido) {
+        pedido.setStatus(StatusPedido.PAGO);
+        carregarDadosCliente(pedido);
+        carregarItensPedido(pedido);
+        pagamentoPublisher.publisher(pedido);
     }
 
     @Transactional
