@@ -1,14 +1,16 @@
 services:
-  minio:
-    image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z
-    container_name: minio
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: rustfs
     ports:
-      - "9000:9000" #API
-      - "9001:9001" #UI
-    volumes:
-      - ./docs:/data
+      - "9000:9000"
+      - "9001:9001"
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin123
-    command: server /data --console-address ":9001"
-    restart: unless-stopped
+      RUSTFS_ACCESS_KEY: minioadmin
+      RUSTFS_SECRET_KEY: minioadmin
+    volumes:
+      - rustfs_data:/data
+    command: /data
+
+volumes:
+  rustfs_data:
