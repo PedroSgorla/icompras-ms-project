@@ -2,11 +2,11 @@ spring:
   application:
     name: faturamento
 
-  server:
-    port: 8085
+server:
+  port: 8085
 
-  minio:
-    url: 'http://localhost:9000'
-    access-key: minioadmin
-    secret-key: minioadmin
-    bucket-name: icompras.faturas
+minio:
+  url: 'http://localhost:9000'
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: icompras.faturas
